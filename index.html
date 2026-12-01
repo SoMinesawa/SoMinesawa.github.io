@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>So Minesawa</title>
+    <meta name="author" content="So Minesawa">
+    <meta name="description" content="So Minesawa — Master's student at Waseda University working on 3D computer vision and point cloud understanding.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="So Minesawa">
+    <meta property="og:description" content="Master's student at Waseda University working on 3D computer vision and point cloud understanding.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sominesawa.github.io/">
+    <meta property="og:image" content="https://sominesawa.github.io/images/SoMinesawa.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  </head>
+
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">So Minesawa</h1>
+          <p>
+            I'm a Master's student in Computer Science at <a href="https://www.waseda.jp/top/en/">Waseda University</a>, where I work at <a href="https://hi.cs.waseda.ac.jp/">Ishikawa Lab</a>.
+            My research focuses on 3D computer vision, especially understanding scenes from point clouds.
+          </p>
+          <p class="bio-links">
+            <a href="mailto:so.minesawa2002@gmail.com">Email</a> &nbsp;/&nbsp;
+            <a href="https://github.com/SoMinesawa">GitHub</a>
+          </p>
+        </div>
+        <div class="bio-photo">
+          <a href="images/SoMinesawa.jpg"><img src="images/SoMinesawa.jpg" alt="So Minesawa" width="405" height="405"></a>
+        </div>
+      </header>
+
+      <section class="section-header">
+        <h2>Research</h2>
+        <p>
+          I'm interested in computer vision and 3D scene understanding. My current work is on unsupervised semantic segmentation of LiDAR point clouds, using temporal consistency in driving scenes.
+        </p>
+      </section>
+
+      <section class="papers">
+      <article class="paper highlighted">
+        <div class="paper-media">
+          <img src="images/tauss.jpg" alt="TAUSS: Temporally Aligned Unsupervised 3D LiDAR Semantic Segmentation in Driving Scenes" width="160" height="160">
+        </div>
+        <div class="paper-info">
+          <a href="https://github.com/SoMinesawa/TCUSS" class="papertitle">TAUSS: Temporally Aligned Unsupervised 3D LiDAR Semantic Segmentation in Driving Scenes</a>
+          <div class="paper-authors"><strong>So Minesawa</strong>, <a href="https://hfs.w.waseda.jp/indexE.html">Hiroshi Ishikawa</a></div>
+          <div class="paper-venue"><em>IEEE International Conference on Image Processing (ICIP)</em>, 2026</div>
+          <div class="paper-venue"><em>Meeting on Image Recognition and Understanding (MIRU)</em>, 2026 &nbsp; <strong class="award">(Oral Presentation, Student Encouragement Award)</strong></div>
+          <div class="paper-links"><a href="https://github.com/SoMinesawa/TCUSS">code</a></div>
+          <p class="paper-desc">Matching superpoints across consecutive LiDAR scans with self-supervised scene flow, and making their semantic assignments agree, improves label-free segmentation on SemanticKITTI and nuScenes.</p>
+        </div>
+      </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          Template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      document.querySelectorAll('.paper').forEach(function(card) {
+        var thumb = card.querySelector('.one');
+        if (!thumb) return;
+        var video = thumb.querySelector('.two video');
+        if (video && window.matchMedia('(hover: hover)').matches) {
+          card.addEventListener('mouseenter', function() { video.play().catch(function() {}); });
+          card.addEventListener('mouseleave', function() { video.pause(); });
+        }
+        var moved = false;
+        thumb.addEventListener('touchstart', function() { moved = false; }, {passive: true});
+        thumb.addEventListener('touchmove', function() { moved = true; }, {passive: true});
+        thumb.addEventListener('touchend', function() {
+          if (moved) return;
+          var active = !card.classList.contains('hover-active');
+          document.querySelectorAll('.paper.hover-active').forEach(function(other) {
+            other.classList.remove('hover-active');
+            var ov = other.querySelector('.two video');
+            if (ov) ov.pause();
+          });
+          if (active) {
+            card.classList.add('hover-active');
+            if (video) video.play().catch(function() {});
+          }
+        }, {passive: true});
+      });
+    </script>
+  </body>
+</html>
